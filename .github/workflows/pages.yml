@@ -27,9 +27,22 @@ jobs:
       - uses: actions/checkout@v4
       - name: Keep only the page and its files
         run: |
-          mkdir _site
-          cp -r blog/index.html blog/css blog/js blog/assets blog/spatial-snicko _site/
+          mkdir -p _site/spatial-snicko
+          cp -r blog/index.html blog/css blog/js blog/assets _site/
           touch _site/.nojekyll
+          # Keep previously shared links working after the move to the standalone site.
+          cat > _site/spatial-snicko/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en"><head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Spatial Snicko has moved</title>
+          <link rel="canonical" href="https://aflgains.github.io/spatial-snicko/">
+          <meta property="og:image" content="https://aflgains.github.io/spatial-snicko/preview.png">
+          <script>location.replace("https://aflgains.github.io/spatial-snicko/" + location.search + location.hash)</script>
+          <meta http-equiv="refresh" content="0;url=https://aflgains.github.io/spatial-snicko/">
+          </head><body><a href="https://aflgains.github.io/spatial-snicko/">Read Spatial Snicko at its new home</a></body></html>
+          HTML
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
